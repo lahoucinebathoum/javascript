@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculatrice + / -</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculatrice {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 250px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      margin: 5px 1%;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .plus {
+      background-color: #4CAF50;
+    }
+
+    .moins {
+      background-color: #f44336;
+    }
+
+    #resultat {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculatrice">
+    <h2>Calculatrice + / -</h2>
+
+    <input type="number" id="nombre1" placeholder="Premier nombre">
+    <input type="number" id="nombre2" placeholder="Deuxième nombre">
+
+    <div>
+      <button class="plus" onclick="addition()">+</button>
+      <button class="moins" onclick="soustraction()">-</button>
+    </div>
+
+    <div id="resultat">Résultat : </div>
+  </div>
+
+  <script>
+    function addition() {
+      const a = parseFloat(document.getElementById("nombre1").value);
+      const b = parseFloat(document.getElementById("nombre2").value);
+      const resultat = a + b;
+      document.getElementById("resultat").textContent = "Résultat : " + resultat;
+    }
+
+    function soustraction() {
+      const a = parseFloat(document.getElementById("nombre1").value);
+      const b = parseFloat(document.getElementById("nombre2").value);
+      const resultat = a - b;
+      document.getElementById("resultat").textContent = "Résultat : " + resultat;
+    }
+  </script>
+
+</body>
+</html>
